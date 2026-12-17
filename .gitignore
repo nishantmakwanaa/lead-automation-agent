@@ -16,6 +16,7 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
+submission/*.mp4
 .DS_Store
 .idea/
 .vscode/

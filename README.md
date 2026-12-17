@@ -88,6 +88,12 @@ Open Swagger UI at `http://127.0.0.1:8000/docs`.
 - **Health Endpoint:** https://lead-automation-agent-irh9.onrender.com/health
 - **Interactive Swagger Docs:** https://lead-automation-agent-irh9.onrender.com/docs
 
+### Render Keep-Alive Workflow
+To reduce cold starts on the Render Free Web Service (which sleeps after 15 minutes of inactivity), [render-keepalive.yml](file:///C:/Users/nisha/Downloads/lead-automation-agent/.github/workflows/render-keepalive.yml) pings `/health` every 10 minutes (`3,13,23,33,43,53 * * * *`) and validates `status == "ok"`, `database_backend == "supabase"`, and `environment == "production"`.
+
+- **Manual trigger:** Go to **GitHub Actions → Render Keep-Alive → Run workflow** (or `gh workflow run render-keepalive.yml`).
+- **Honest limitations:** This does **not** guarantee 24/7 availability. GitHub scheduled workflows can experience cron delays, public repo schedules can be disabled after 60 days without repository activity, Render can restart or suspend free services independently, and keeping a free instance awake consumes ~720–744 free instance-hours/month within Render's free-tier limits. For guaranteed always-on production uptime, upgrade to a paid Render instance.
+
 ## Repository guide
 - [docs/ASSIGNMENT_REQUIREMENTS.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ASSIGNMENT_REQUIREMENTS.md) — acceptance checklist with evidence
 - [docs/ARCHITECTURE.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ARCHITECTURE.md) — design and failure handling
