@@ -7,14 +7,18 @@ Run the self-contained demo script covering Hot, Warm, Cold, Adversarial prompt-
 .\.venv\Scripts\python.exe -m lead_automation.scripts.demo
 ```
 
-## 2. Live FastAPI Server Demo (Swagger UI)
-Start the API server:
+## 2. Live Production Server Demo (Render + Supabase)
+- **Live Swagger UI:** https://lead-automation-agent-irh9.onrender.com/docs
+- **Live Health Check:** https://lead-automation-agent-irh9.onrender.com/health
+- **4-Minute Narration Script & Storyboard:** [submission/DEMO_SCRIPT_AND_STORYBOARD.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/submission/DEMO_SCRIPT_AND_STORYBOARD.md)
+
+Or run locally:
 
 ```powershell
 .\.venv\Scripts\uvicorn.exe lead_automation.api.app:app --reload
 ```
 
-Open Swagger UI at `http://127.0.0.1:8000/docs` and test:
+Open Swagger UI at `https://lead-automation-agent-irh9.onrender.com/docs` (or `http://127.0.0.1:8000/docs`) and test:
 1. **Hot lead** (`POST /webhooks/website`):
    ```json
    {

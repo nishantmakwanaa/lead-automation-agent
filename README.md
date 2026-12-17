@@ -83,6 +83,11 @@ Open Swagger UI at `http://127.0.0.1:8000/docs`.
 3. **Vercel Deployment** (alternative serverless option):
    - `vercel.json` and `api/index.py` are included; set the same environment variables in Vercel Project Settings. Note that Vercel serverless functions are stateless and have execution time limits, whereas Render runs a persistent Uvicorn process.
 
+## Live Deployment
+- **Production API:** https://lead-automation-agent-irh9.onrender.com
+- **Health Endpoint:** https://lead-automation-agent-irh9.onrender.com/health
+- **Interactive Swagger Docs:** https://lead-automation-agent-irh9.onrender.com/docs
+
 ## Repository guide
 - [docs/ASSIGNMENT_REQUIREMENTS.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ASSIGNMENT_REQUIREMENTS.md) — acceptance checklist with evidence
 - [docs/ARCHITECTURE.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ARCHITECTURE.md) — design and failure handling
