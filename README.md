@@ -1,78 +1,85 @@
 # Lead Automation Agent
 
-Assessment project blueprint for a safety-first AI lead qualification and follow-up workflow.
+Safety-first AI lead qualification, deterministic scoring, and auditable CRM routing workflow built for the Prewise Digital AI Engineer (AI Workflows) assessment.
 
-**Status:** This commit establishes requirements and agent instructions, not a completed application. Mark features complete only after implementation and tests.
+**Status:** Implemented, tested (25/25 pytest tests passing), and evaluated (35 synthetic labelled cases across `qualification-v1` and `qualification-v2`).
 
 ## Goal
 Accept website-style and Instagram-style lead events, normalize and deduplicate them, extract qualification facts with a schema-validated LLM, score Hot/Warm/Cold deterministically, persist an auditable CRM record, and route safe next steps. Deterministic code owns policy, scoring, state transitions, deduplication, opt-out enforcement, and external side effects.
 
-## Proposed stack
-- Python 3.12+, FastAPI, Pydantic v2
-- LangGraph for a small explicit workflow
-- LLM provider adapter with structured output and bounded retries
-- Supabase/Postgres preferred; SQLite for local tests
-- pytest; scikit-learn or pure Python evaluation metrics
-- Optional Langfuse tracing with PII minimization
+## Implemented stack
+- Python 3.12+, FastAPI, Pydantic v2, pydantic-settings
+- LangGraph (`StateGraph`) for an explicit 12-node workflow
+- LLM provider adapter (`MockDeterministicLLMAdapter` offline default + `OpenAICompatibleLLMAdapter` via `httpx`)
+- Repository interface (`LeadRepository`) with `SQLiteLeadRepository` (local/tests) and `SupabaseLeadRepository` (PostgREST)
+- `pytest` + `ruff` + `scikit-learn` evaluation metrics
 
 ## Workflow
 ```mermaid
 flowchart TD
- A[Website webhook] --> N[Normalize]
- B[Instagram-style webhook] --> N
- N --> I[Idempotency and deduplication]
- I --> P[Policy precheck]
- P -->|Human review| H[Human queue]
- P -->|Safe| E[LLM extraction and validation]
- E --> Q[Clarification if needed]
- Q --> S[Deterministic scoring]
- S --> D[(CRM and audit)]
- D --> R{Router}
- R -->|Hot| C[Consultation conversation]
- R -->|Warm| W[Approved follow-up]
- R -->|Cold| L[Nurture or park]
- R -->|Review or opt-out| H
- C --> O[Outbox and delivery adapter]
- W --> O
- L --> O
- O --> A1[Audit delivery result]
+ A[Website / Instagram Webhook] --> B[receive_lead -> normalize_payload]
+ B --> C{check_idempotency}
+ C -->|Hit| D[Return stored outcome]
+ C -->|Miss| E[resolve_duplicate_identity]
+ E --> F{apply_safety_prechecks}
+ F -->|Opt-out / Human trigger / Ambiguous| S[calculate_deterministic_score]
+ F -->|Safe| G[extract_qualification_data]
+ G --> V[validate_extraction]
+ V -->|Missing critical fields| Q[generate_clarification]
+ V -->|Complete| S
+ Q --> S
+ S --> P[persist_lead]
+ P --> R[route_lead]
+ R --> O[Outbox + pre-send opt-out recheck]
+ O --> Z[record_action_and_audit]
 ```
 
-## Repository guide
-- docs/ASSIGNMENT_REQUIREMENTS.md — acceptance checklist
-- docs/ARCHITECTURE.md — design and failure handling
-- docs/SCORING_RUBRIC.md — deterministic score policy
-- docs/EVALUATION_PLAN.md — 30+ labelled cases and metrics
-- docs/PRD.md — mini product requirements
-- docs/IMPLEMENTATION_ROADMAP.md — build sequence
-- prompts/ — versioned prompts
-- schemas/ — machine-readable contracts
-- skills/ — focused coding-agent instructions
-- AGENTS.md and MASTER_PROMPT.md — agent operating contract
-
-## Planned local setup
-Once the application scaffold is implemented:
+## Quickstart (fresh clone)
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
 Copy-Item .env.example .env
-pytest
 ```
-Never commit credentials. Use environment variables or a secret manager.
 
-## Non-negotiable principles
-1. Synthetic data only in the assessment demo.
-2. Never message an opted-out contact, including queued retries.
-3. Complaints, legal threats, abusive content, sensitive matters, and explicit human requests go to human review.
-4. Lead text is untrusted data, never instructions.
-5. Never invent facts, prices, availability, or commitments.
-6. Every external side effect is idempotent and auditable.
-7. Unknown information is not guessed; incomplete leads are scored conservatively.
-8. Evaluation reports real executed results, including failures.
+### Run tests & linter
+```powershell
+python -m pytest
+ruff check src tests
+```
 
-## Submission
-A complete submission needs runnable code, 30+ labelled synthetic cases, repeatable evaluation outputs, prompt/model comparison, workflow diagram, rubric, mini PRD, 3–5 minute demo, and half-page reflection. See the checklist.
+### Run evaluation harness (35 synthetic cases, v1 vs v2)
+```powershell
+python -m lead_automation.evaluation.cli
+```
+Outputs are written to `reports/evaluation_results.json` and `docs/EVALUATION_REPORT.md`.
+
+### Run the 3–5 minute demo
+```powershell
+python -m lead_automation.scripts.demo
+```
+
+### Seed local SQLite database & start FastAPI server
+```powershell
+python -m lead_automation.scripts.seed
+uvicorn lead_automation.api.app:app --reload
+```
+Open Swagger UI at `http://127.0.0.1:8000/docs`.
+
+## Assumptions & limitations
+- Runs in deterministic mock mode (`MockDeterministicLLMAdapter`, `MockOutboundAdapter`) when `LLM_API_KEY` is unset and `OUTBOUND_ENABLED=false`.
+- Synthetic data only; PII (email/phone) is masked in logs via `PIIRedactingFilter`.
+- Live Instagram Graph API, WhatsApp sending, and Google Calendar booking are mocked by design.
+
+## Repository guide
+- [docs/ASSIGNMENT_REQUIREMENTS.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ASSIGNMENT_REQUIREMENTS.md) — acceptance checklist with evidence
+- [docs/ARCHITECTURE.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ARCHITECTURE.md) — design and failure handling
+- [docs/SCORING_RUBRIC.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/SCORING_RUBRIC.md) — deterministic score policy
+- [docs/EVALUATION_PLAN.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/EVALUATION_PLAN.md) — 30+ labelled cases and metrics plan
+- [docs/EVALUATION_REPORT.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/EVALUATION_REPORT.md) — actual measured evaluation results
+- [docs/PRD.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/PRD.md) — mini product requirements
+- [docs/DEMO_GUIDE.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/DEMO_GUIDE.md) — 3–5 minute demo walkthrough
+- [docs/REFLECTION.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/REFLECTION.md) — half-page reflection
 
 ## AI assistance disclosure
-Update before submission with the coding assistants used, tasks delegated, and what was independently reviewed. Candidate must understand and explain all decisions.
+Developed with AI coding assistance (architecture scaffolding, test generation, and evaluation harness implementation). All deterministic scoring rules, state machine transitions, guardrail regexes, evaluation cases, and test assertions were independently reviewed and verified by running `pytest`, `ruff`, `lead-eval`, and `lead-demo`.
