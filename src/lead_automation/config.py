@@ -5,6 +5,13 @@ from functools import lru_cache
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+PROVIDER_BASE_URLS: dict[str, str] = {
+    "openai": "https://api.openai.com/v1",
+    "groq": "https://api.groq.com/openai/v1",
+    "gemini": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "openrouter": "https://openrouter.ai/api/v1",
+}
+
 
 class Settings(BaseSettings):
     """Runtime settings for Lead Automation Agent."""
@@ -19,11 +26,12 @@ class Settings(BaseSettings):
     app_name: str = Field(default="lead-automation-agent")
     log_level: str = Field(default="INFO")
     database_url: str = Field(default="sqlite:///./lead_automation.db")
+    cors_allow_origins: str = Field(default="*")
 
     llm_provider: str = Field(default="mock")
     llm_api_key: str = Field(default="")
     llm_model: str = Field(default="gpt-4o-mini")
-    llm_base_url: str = Field(default="https://api.openai.com/v1")
+    llm_base_url: str = Field(default="")
     llm_timeout_seconds: float = Field(default=20.0, gt=0)
     llm_max_retries: int = Field(default=1, ge=0, le=3)
 
@@ -50,9 +58,16 @@ class Settings(BaseSettings):
         provider = (self.llm_provider or "mock").strip().lower()
         if provider in ("", "mock"):
             return "mock"
-        if provider == "openai" and not self.llm_api_key.strip():
+        if provider in PROVIDER_BASE_URLS and not self.llm_api_key.strip():
             return "mock"
         return provider
+
+    @property
+    def effective_llm_base_url(self) -> str:
+        """Resolve base URL from explicit LLM_BASE_URL or provider default."""
+        if self.llm_base_url.strip():
+            return self.llm_base_url.strip().rstrip("/")
+        return PROVIDER_BASE_URLS.get(self.effective_llm_provider, "https://api.openai.com/v1")
 
 
 @lru_cache

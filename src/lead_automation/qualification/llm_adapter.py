@@ -106,8 +106,8 @@ _NEED_PATTERNS = [
 
 _BUDGET_RE = re.compile(
     r"(?:budget(?:\s+is|\s+of|\s+around|\s*:)?\s*)?"
-    r"([\$£€]|USD|EUR|GBP|INR|AED)?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k|K|m|M|lakh|lakhs)?"
-    r"(?:\s*(?:-|to|–)\s*([\$£€]|USD|EUR|GBP|INR|AED)?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k|K|m|M|lakh|lakhs)?)?"
+    r"([\$£€]|USD|EUR|GBP|INR|AED)?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k|K|m|M|lakh|lakhs)?\b"
+    r"(?:\s*(?:-|to|–)\s*([\$£€]|USD|EUR|GBP|INR|AED)?\s*(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+)?)\s*(k|K|m|M|lakh|lakhs)?\b)?"
     r"\s*(USD|EUR|GBP|INR|AED)?",
     re.IGNORECASE,
 )

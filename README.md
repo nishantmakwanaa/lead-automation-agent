@@ -2,7 +2,7 @@
 
 Safety-first AI lead qualification, deterministic scoring, and auditable CRM routing workflow built for the Prewise Digital AI Engineer (AI Workflows) assessment.
 
-**Status:** Implemented, tested (25/25 pytest tests passing), and evaluated (35 synthetic labelled cases across `qualification-v1` and `qualification-v2`).
+**Status:** Implemented, tested (27/27 pytest tests passing), evaluated (35 synthetic labelled cases across `qualification-v1` and `qualification-v2`, 94.29% accuracy in mock mode), and deployment-ready for Render/Docker/Vercel + Supabase.
 
 ## Goal
 Accept website-style and Instagram-style lead events, normalize and deduplicate them, extract qualification facts with a schema-validated LLM, score Hot/Warm/Cold deterministically, persist an auditable CRM record, and route safe next steps. Deterministic code owns policy, scoring, state transitions, deduplication, opt-out enforcement, and external side effects.
@@ -68,8 +68,20 @@ Open Swagger UI at `http://127.0.0.1:8000/docs`.
 
 ## Assumptions & limitations
 - Runs in deterministic mock mode (`MockDeterministicLLMAdapter`, `MockOutboundAdapter`) when `LLM_API_KEY` is unset and `OUTBOUND_ENABLED=false`.
+- Supports free-tier-friendly OpenAI-compatible LLM providers (`groq`, `gemini`, `openrouter`, `openai`) via `LLM_PROVIDER`, `LLM_API_KEY`, `LLM_MODEL`, and optional `LLM_BASE_URL`.
 - Synthetic data only; PII (email/phone) is masked in logs via `PIIRedactingFilter`.
 - Live Instagram Graph API, WhatsApp sending, and Google Calendar booking are mocked by design.
+
+## Production Deployment (Render + Supabase)
+1. **Supabase Setup**:
+   - Open the Supabase SQL Editor and run [supabase/schema.sql](file:///C:/Users/nisha/Downloads/lead-automation-agent/supabase/schema.sql) to create `leads`, `inbound_events`, `activity_events`, `opt_outs`, and `outbox` with RLS enabled.
+   - Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` (the server-side secret key, **not** the publishable/anon key) as environment secrets in your hosting platform.
+2. **Render Deployment** (recommended for FastAPI):
+   - Connect this GitHub repo in Render as a Blueprint (`render.yaml` is included) or Web Service using `Dockerfile`.
+   - Set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in Render Environment Variables (leave `LLM_API_KEY` empty for mock mode, or set `LLM_PROVIDER=groq`/`gemini` with an API key).
+   - Verify `GET /health` returns `{"status": "ok", "database_backend": "supabase", ...}`.
+3. **Vercel Deployment** (alternative serverless option):
+   - `vercel.json` and `api/index.py` are included; set the same environment variables in Vercel Project Settings. Note that Vercel serverless functions are stateless and have execution time limits, whereas Render runs a persistent Uvicorn process.
 
 ## Repository guide
 - [docs/ASSIGNMENT_REQUIREMENTS.md](file:///C:/Users/nisha/Downloads/lead-automation-agent/docs/ASSIGNMENT_REQUIREMENTS.md) — acceptance checklist with evidence

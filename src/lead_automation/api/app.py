@@ -1,10 +1,12 @@
 """FastAPI application with simulated webhook endpoints, CRM views, and outbox controls."""
 
+import logging
 import uuid
 from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import FastAPI, HTTPException, Query, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from lead_automation.audit.redaction import configure_logging
@@ -30,6 +32,8 @@ from lead_automation.qualification.llm_adapter import (
 )
 from lead_automation.workflow.graph import LeadWorkflowRunner
 
+logger = logging.getLogger(__name__)
+
 
 class StatusUpdateRequest(BaseModel):
     target_status: LeadStatus
@@ -39,21 +43,36 @@ class OptOutRequest(BaseModel):
     reason: str = "manual_opt_out"
 
 
-def _build_repo(settings: Settings) -> LeadRepository:
+def _build_repo(settings: Settings) -> tuple[LeadRepository, str]:
     if settings.supabase_url and settings.supabase_service_role_key:
-        return SupabaseLeadRepository(
-            supabase_url=settings.supabase_url,
-            service_role_key=settings.supabase_service_role_key,
+        return (
+            SupabaseLeadRepository(
+                supabase_url=settings.supabase_url,
+                service_role_key=settings.supabase_service_role_key,
+            ),
+            "supabase",
         )
-    return SQLiteLeadRepository(database_url=settings.database_url)
+    if settings.supabase_url and settings.supabase_anon_key:
+        logger.warning(
+            "Using SUPABASE_ANON_KEY without SUPABASE_SERVICE_ROLE_KEY; "
+            "requires explicit RLS policies on all CRM tables."
+        )
+        return (
+            SupabaseLeadRepository(
+                supabase_url=settings.supabase_url,
+                service_role_key=settings.supabase_anon_key,
+            ),
+            "supabase",
+        )
+    return SQLiteLeadRepository(database_url=settings.database_url), "sqlite"
 
 
 def _build_llm_adapter(settings: Settings) -> LLMAdapter:
-    if settings.effective_llm_provider == "openai":
+    if settings.effective_llm_provider != "mock":
         return OpenAICompatibleLLMAdapter(
             api_key=settings.llm_api_key,
             model=settings.llm_model,
-            base_url=settings.llm_base_url,
+            base_url=settings.effective_llm_base_url,
             timeout_seconds=settings.llm_timeout_seconds,
         )
     return MockDeterministicLLMAdapter()
@@ -69,7 +88,11 @@ def create_app(
     cfg = settings or get_settings()
     configure_logging(cfg.log_level)
 
-    repository = repo or _build_repo(cfg)
+    if repo is not None:
+        repository = repo
+        db_backend = "supabase" if isinstance(repo, SupabaseLeadRepository) else "sqlite"
+    else:
+        repository, db_backend = _build_repo(cfg)
     adapter = llm_adapter or _build_llm_adapter(cfg)
     processor = outbox_processor or OutboxProcessor(
         adapter=MockOutboundAdapter(),
@@ -91,6 +114,14 @@ def create_app(
         version="0.1.0",
         description="Safety-first AI lead qualification, deterministic scoring, and auditable CRM routing.",
     )
+    origins = [o.strip() for o in cfg.cors_allow_origins.split(",") if o.strip()] or ["*"]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=origins,
+        allow_credentials=False,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["*"],
+    )
     app.state.repo = repository
     app.state.runner = runner
     app.state.outbox_processor = processor
@@ -106,9 +137,13 @@ def create_app(
 
     @app.get("/health")
     def health() -> dict[str, Any]:
+        llm_provider = cfg.effective_llm_provider
         return {
             "status": "ok",
-            "llm_provider": cfg.effective_llm_provider,
+            "environment": cfg.app_env,
+            "database_backend": db_backend,
+            "llm_mode": "mock" if llm_provider == "mock" else "live",
+            "llm_provider": llm_provider,
             "prompt_variant": cfg.prompt_variant,
             "rubric_version": cfg.rubric_version,
             "outbound_enabled": cfg.outbound_enabled,

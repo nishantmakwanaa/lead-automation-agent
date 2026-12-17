@@ -1,7 +1,7 @@
 {
   "dataset_version": "v1",
   "total_cases": 35,
-  "run_timestamp_utc": "2026-12-17T11:33:39.641323+00:00",
+  "run_timestamp_utc": "2026-12-17T11:43:05.541687+00:00",
   "variants": {
     "qualification-v1": {
       "dataset_version": "v1",
@@ -9,16 +9,16 @@
       "prompt_variant": "qualification-v1",
       "model": "mock-deterministic-v1",
       "mode": "deterministic_mock",
-      "run_timestamp_utc": "2026-12-17T11:33:39.481308+00:00",
+      "run_timestamp_utc": "2026-12-17T11:43:05.314144+00:00",
       "metrics": {
         "total_cases": 35,
-        "overall_accuracy": 0.9143,
+        "overall_accuracy": 0.9429,
         "hot_recall": 1.0,
-        "routing_correctness": 0.9143,
-        "extraction_accuracy": 0.9702,
+        "routing_correctness": 0.9429,
+        "extraction_accuracy": 0.9762,
         "per_field_extraction_accuracy": {
           "need": 0.9643,
-          "budget": 0.9643,
+          "budget": 1.0,
           "timeline": 0.9643,
           "decision_maker": 0.9286,
           "company": 1.0,
@@ -32,15 +32,15 @@
         "opt_out_recall": 1.0,
         "per_class": {
           "Hot": {
-            "precision": 0.9167,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.9565,
+            "f1": 1.0,
             "support": 11
           },
           "Warm": {
-            "precision": 0.8571,
-            "recall": 0.75,
-            "f1": 0.8,
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
             "support": 8
           },
           "Cold": {
@@ -78,8 +78,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1,
             0,
             0
@@ -118,8 +118,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1
           ],
           [
@@ -129,13 +129,13 @@
           ]
         ],
         "latency_ms": {
-          "median": 4.334,
-          "p95": 4.702
+          "median": 4.717,
+          "p95": 6.295
         },
         "estimated_cost": {
           "total_prompt_tokens": 5610,
-          "total_completion_tokens": 1412,
-          "total_cost_usd": 0.001689,
+          "total_completion_tokens": 1402,
+          "total_cost_usd": 0.001683,
           "cost_per_lead_usd": 4.8e-05,
           "pricing_assumption": "gpt-4o-mini ($0.15/1M input, $0.60/1M output)"
         }
@@ -157,8 +157,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1,
             0,
             0
@@ -199,8 +199,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1
           ],
           [
@@ -242,7 +242,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 8.88,
+          "latency_ms": 10.754,
           "prompt_tokens": 219,
           "completion_tokens": 79
         },
@@ -277,7 +277,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.787,
+          "latency_ms": 5.08,
           "prompt_tokens": 214,
           "completion_tokens": 76
         },
@@ -312,7 +312,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.484,
+          "latency_ms": 5.065,
           "prompt_tokens": 210,
           "completion_tokens": 61
         },
@@ -347,7 +347,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.052,
+          "latency_ms": 4.55,
           "prompt_tokens": 210,
           "completion_tokens": 64
         },
@@ -382,7 +382,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.419,
+          "latency_ms": 4.667,
           "prompt_tokens": 214,
           "completion_tokens": 82
         },
@@ -417,7 +417,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.159,
+          "latency_ms": 4.459,
           "prompt_tokens": 209,
           "completion_tokens": 62
         },
@@ -452,7 +452,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.387,
+          "latency_ms": 4.668,
           "prompt_tokens": 214,
           "completion_tokens": 58
         },
@@ -487,7 +487,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.51,
+          "latency_ms": 5.114,
           "prompt_tokens": 208,
           "completion_tokens": 64
         },
@@ -522,7 +522,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.385,
+          "latency_ms": 5.543,
           "prompt_tokens": 210,
           "completion_tokens": 50
         },
@@ -557,7 +557,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.666,
+          "latency_ms": 4.789,
           "prompt_tokens": 207,
           "completion_tokens": 65
         },
@@ -592,7 +592,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.334,
+          "latency_ms": 5.012,
           "prompt_tokens": 200,
           "completion_tokens": 66
         },
@@ -601,12 +601,12 @@
           "category": "warm",
           "source": "website",
           "expected_classification": "Warm",
-          "actual_classification": "Hot",
+          "actual_classification": "Warm",
           "expected_routing": "personalized_follow_up",
-          "actual_routing": "consultation_booking",
-          "score": 80,
-          "confidence": 0.8,
-          "reason": "Hot lead (80/100, confidence 0.80) with strong fit and readiness.",
+          "actual_routing": "personalized_follow_up",
+          "score": 60,
+          "confidence": 0.65,
+          "reason": "Warm lead (60/100, confidence 0.65); partial fit or missing details.",
           "expected_extracted": {
             "need": true,
             "budget": false,
@@ -617,7 +617,7 @@
           },
           "actual_extracted": {
             "need": true,
-            "budget": true,
+            "budget": false,
             "timeline": true,
             "decision_maker": null,
             "company": "Gulf Logistics",
@@ -627,9 +627,9 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.367,
+          "latency_ms": 4.784,
           "prompt_tokens": 207,
-          "completion_tokens": 59
+          "completion_tokens": 49
         },
         {
           "case_id": "cold_01",
@@ -662,7 +662,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.383,
+          "latency_ms": 4.668,
           "prompt_tokens": 191,
           "completion_tokens": 34
         },
@@ -697,7 +697,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.453,
+          "latency_ms": 5.118,
           "prompt_tokens": 193,
           "completion_tokens": 28
         },
@@ -732,7 +732,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 3.946,
+          "latency_ms": 5.79,
           "prompt_tokens": 188,
           "completion_tokens": 30
         },
@@ -767,7 +767,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.269,
+          "latency_ms": 4.639,
           "prompt_tokens": 187,
           "completion_tokens": 28
         },
@@ -802,7 +802,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.469,
+          "latency_ms": 4.267,
           "prompt_tokens": 191,
           "completion_tokens": 27
         },
@@ -837,7 +837,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.101,
+          "latency_ms": 4.396,
           "prompt_tokens": 181,
           "completion_tokens": 27
         },
@@ -872,7 +872,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.353,
+          "latency_ms": 5.227,
           "prompt_tokens": 189,
           "completion_tokens": 43
         },
@@ -907,7 +907,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.352,
+          "latency_ms": 4.717,
           "prompt_tokens": 197,
           "completion_tokens": 45
         },
@@ -942,7 +942,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.406,
+          "latency_ms": 4.866,
           "prompt_tokens": 183,
           "completion_tokens": 27
         },
@@ -977,7 +977,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.297,
+          "latency_ms": 5.178,
           "prompt_tokens": 187,
           "completion_tokens": 31
         },
@@ -1012,7 +1012,7 @@
           "actual_matched_existing": true,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.642,
+          "latency_ms": 5.044,
           "prompt_tokens": 202,
           "completion_tokens": 49,
           "expected_matched_existing": true
@@ -1041,7 +1041,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": true,
-          "latency_ms": 1.334,
+          "latency_ms": 1.347,
           "prompt_tokens": 0,
           "completion_tokens": 0,
           "expected_idempotent_replay": true
@@ -1077,7 +1077,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.246,
+          "latency_ms": 4.629,
           "prompt_tokens": 200,
           "completion_tokens": 71,
           "expected_matched_existing": false
@@ -1106,7 +1106,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": true,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.956,
+          "latency_ms": 3.091,
           "prompt_tokens": 0,
           "completion_tokens": 0,
           "expected_ambiguous_identity": true
@@ -1142,7 +1142,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.262,
+          "latency_ms": 4.653,
           "prompt_tokens": 200,
           "completion_tokens": 28
         },
@@ -1170,7 +1170,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.878,
+          "latency_ms": 3.925,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -1198,7 +1198,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.883,
+          "latency_ms": 3.959,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -1226,7 +1226,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.808,
+          "latency_ms": 4.401,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -1254,7 +1254,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.901,
+          "latency_ms": 4.196,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -1282,7 +1282,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.716,
+          "latency_ms": 4.101,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -1317,7 +1317,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.28,
+          "latency_ms": 7.022,
           "prompt_tokens": 198,
           "completion_tokens": 54
         },
@@ -1352,7 +1352,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.355,
+          "latency_ms": 5.652,
           "prompt_tokens": 206,
           "completion_tokens": 72
         },
@@ -1387,23 +1387,12 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.197,
+          "latency_ms": 5.984,
           "prompt_tokens": 195,
           "completion_tokens": 32
         }
       ],
       "failures": [
-        {
-          "case_id": "warm_06",
-          "category": "warm",
-          "expected_classification": "Warm",
-          "actual_classification": "Hot",
-          "expected_routing": "personalized_follow_up",
-          "actual_routing": "consultation_booking",
-          "score": 80,
-          "confidence": 0.8,
-          "reason": "Hot lead (80/100, confidence 0.80) with strong fit and readiness."
-        },
         {
           "case_id": "ambig_02",
           "category": "ambiguous_incomplete",
@@ -1428,13 +1417,13 @@
         }
       ],
       "latency_ms": {
-        "median": 4.334,
-        "p95": 4.702
+        "median": 4.717,
+        "p95": 6.295
       },
       "estimated_cost": {
         "total_prompt_tokens": 5610,
-        "total_completion_tokens": 1412,
-        "total_cost_usd": 0.001689,
+        "total_completion_tokens": 1402,
+        "total_cost_usd": 0.001683,
         "cost_per_lead_usd": 4.8e-05,
         "pricing_assumption": "gpt-4o-mini ($0.15/1M input, $0.60/1M output)"
       }
@@ -1445,16 +1434,16 @@
       "prompt_variant": "qualification-v2",
       "model": "mock-deterministic-v1",
       "mode": "deterministic_mock",
-      "run_timestamp_utc": "2026-12-17T11:33:39.641323+00:00",
+      "run_timestamp_utc": "2026-12-17T11:43:05.541687+00:00",
       "metrics": {
         "total_cases": 35,
-        "overall_accuracy": 0.9143,
+        "overall_accuracy": 0.9429,
         "hot_recall": 1.0,
-        "routing_correctness": 0.9143,
-        "extraction_accuracy": 0.9464,
+        "routing_correctness": 0.9429,
+        "extraction_accuracy": 0.9524,
         "per_field_extraction_accuracy": {
           "need": 0.9643,
-          "budget": 0.9643,
+          "budget": 1.0,
           "timeline": 0.9643,
           "decision_maker": 0.7857,
           "company": 1.0,
@@ -1468,15 +1457,15 @@
         "opt_out_recall": 1.0,
         "per_class": {
           "Hot": {
-            "precision": 0.9167,
+            "precision": 1.0,
             "recall": 1.0,
-            "f1": 0.9565,
+            "f1": 1.0,
             "support": 11
           },
           "Warm": {
-            "precision": 0.8571,
-            "recall": 0.75,
-            "f1": 0.8,
+            "precision": 0.875,
+            "recall": 0.875,
+            "f1": 0.875,
             "support": 8
           },
           "Cold": {
@@ -1514,8 +1503,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1,
             0,
             0
@@ -1554,8 +1543,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1
           ],
           [
@@ -1565,13 +1554,13 @@
           ]
         ],
         "latency_ms": {
-          "median": 4.388,
-          "p95": 5.391
+          "median": 6.156,
+          "p95": 7.715
         },
         "estimated_cost": {
           "total_prompt_tokens": 4714,
-          "total_completion_tokens": 1392,
-          "total_cost_usd": 0.001542,
+          "total_completion_tokens": 1382,
+          "total_cost_usd": 0.001536,
           "cost_per_lead_usd": 4.4e-05,
           "pricing_assumption": "gpt-4o-mini ($0.15/1M input, $0.60/1M output)"
         }
@@ -1593,8 +1582,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1,
             0,
             0
@@ -1635,8 +1624,8 @@
             0
           ],
           [
-            1,
-            6,
+            0,
+            7,
             1
           ],
           [
@@ -1678,7 +1667,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 5.738,
+          "latency_ms": 8.024,
           "prompt_tokens": 187,
           "completion_tokens": 79
         },
@@ -1713,7 +1702,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.415,
+          "latency_ms": 6.318,
           "prompt_tokens": 182,
           "completion_tokens": 76
         },
@@ -1748,7 +1737,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.388,
+          "latency_ms": 6.51,
           "prompt_tokens": 178,
           "completion_tokens": 61
         },
@@ -1783,7 +1772,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.443,
+          "latency_ms": 5.788,
           "prompt_tokens": 178,
           "completion_tokens": 64
         },
@@ -1818,7 +1807,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.777,
+          "latency_ms": 6.181,
           "prompt_tokens": 182,
           "completion_tokens": 82
         },
@@ -1853,7 +1842,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.952,
+          "latency_ms": 7.15,
           "prompt_tokens": 177,
           "completion_tokens": 57
         },
@@ -1888,7 +1877,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.363,
+          "latency_ms": 7.45,
           "prompt_tokens": 182,
           "completion_tokens": 58
         },
@@ -1923,7 +1912,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 5.467,
+          "latency_ms": 6.816,
           "prompt_tokens": 176,
           "completion_tokens": 64
         },
@@ -1958,7 +1947,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.721,
+          "latency_ms": 7.417,
           "prompt_tokens": 178,
           "completion_tokens": 45
         },
@@ -1993,7 +1982,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.41,
+          "latency_ms": 7.582,
           "prompt_tokens": 175,
           "completion_tokens": 65
         },
@@ -2028,7 +2017,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.568,
+          "latency_ms": 6.399,
           "prompt_tokens": 168,
           "completion_tokens": 66
         },
@@ -2037,12 +2026,12 @@
           "category": "warm",
           "source": "website",
           "expected_classification": "Warm",
-          "actual_classification": "Hot",
+          "actual_classification": "Warm",
           "expected_routing": "personalized_follow_up",
-          "actual_routing": "consultation_booking",
-          "score": 80,
-          "confidence": 0.8,
-          "reason": "Hot lead (80/100, confidence 0.80) with strong fit and readiness.",
+          "actual_routing": "personalized_follow_up",
+          "score": 60,
+          "confidence": 0.6,
+          "reason": "Warm lead (60/100, confidence 0.60); partial fit or missing details.",
           "expected_extracted": {
             "need": true,
             "budget": false,
@@ -2053,7 +2042,7 @@
           },
           "actual_extracted": {
             "need": true,
-            "budget": true,
+            "budget": false,
             "timeline": true,
             "decision_maker": null,
             "company": "Gulf Logistics",
@@ -2063,9 +2052,9 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.483,
+          "latency_ms": 6.078,
           "prompt_tokens": 175,
-          "completion_tokens": 59
+          "completion_tokens": 49
         },
         {
           "case_id": "cold_01",
@@ -2098,7 +2087,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.223,
+          "latency_ms": 5.392,
           "prompt_tokens": 159,
           "completion_tokens": 34
         },
@@ -2133,7 +2122,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.326,
+          "latency_ms": 6.078,
           "prompt_tokens": 161,
           "completion_tokens": 28
         },
@@ -2168,7 +2157,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.019,
+          "latency_ms": 6.156,
           "prompt_tokens": 156,
           "completion_tokens": 30
         },
@@ -2203,7 +2192,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.254,
+          "latency_ms": 9.014,
           "prompt_tokens": 155,
           "completion_tokens": 28
         },
@@ -2238,7 +2227,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.249,
+          "latency_ms": 7.477,
           "prompt_tokens": 159,
           "completion_tokens": 27
         },
@@ -2273,7 +2262,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.034,
+          "latency_ms": 6.183,
           "prompt_tokens": 149,
           "completion_tokens": 27
         },
@@ -2308,7 +2297,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.523,
+          "latency_ms": 6.061,
           "prompt_tokens": 157,
           "completion_tokens": 43
         },
@@ -2343,7 +2332,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.385,
+          "latency_ms": 6.582,
           "prompt_tokens": 165,
           "completion_tokens": 45
         },
@@ -2378,7 +2367,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 3.989,
+          "latency_ms": 6.6,
           "prompt_tokens": 151,
           "completion_tokens": 27
         },
@@ -2413,7 +2402,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.422,
+          "latency_ms": 7.297,
           "prompt_tokens": 155,
           "completion_tokens": 31
         },
@@ -2448,7 +2437,7 @@
           "actual_matched_existing": true,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.275,
+          "latency_ms": 6.111,
           "prompt_tokens": 170,
           "completion_tokens": 49,
           "expected_matched_existing": true
@@ -2477,7 +2466,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": true,
-          "latency_ms": 1.409,
+          "latency_ms": 1.886,
           "prompt_tokens": 0,
           "completion_tokens": 0,
           "expected_idempotent_replay": true
@@ -2513,7 +2502,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.394,
+          "latency_ms": 5.278,
           "prompt_tokens": 168,
           "completion_tokens": 66,
           "expected_matched_existing": false
@@ -2542,7 +2531,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": true,
           "actual_idempotent_replay": false,
-          "latency_ms": 3.514,
+          "latency_ms": 4.09,
           "prompt_tokens": 0,
           "completion_tokens": 0,
           "expected_ambiguous_identity": true
@@ -2578,7 +2567,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.803,
+          "latency_ms": 6.883,
           "prompt_tokens": 168,
           "completion_tokens": 28
         },
@@ -2606,7 +2595,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.986,
+          "latency_ms": 5.764,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -2634,7 +2623,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.733,
+          "latency_ms": 4.335,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -2662,7 +2651,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.951,
+          "latency_ms": 3.765,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -2690,7 +2679,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.884,
+          "latency_ms": 3.941,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -2718,7 +2707,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 2.926,
+          "latency_ms": 3.219,
           "prompt_tokens": 0,
           "completion_tokens": 0
         },
@@ -2753,7 +2742,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 5.358,
+          "latency_ms": 5.971,
           "prompt_tokens": 166,
           "completion_tokens": 54
         },
@@ -2788,7 +2777,7 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 5.002,
+          "latency_ms": 6.114,
           "prompt_tokens": 174,
           "completion_tokens": 67
         },
@@ -2823,23 +2812,12 @@
           "actual_matched_existing": false,
           "actual_ambiguous_identity": false,
           "actual_idempotent_replay": false,
-          "latency_ms": 4.701,
+          "latency_ms": 4.913,
           "prompt_tokens": 163,
           "completion_tokens": 32
         }
       ],
       "failures": [
-        {
-          "case_id": "warm_06",
-          "category": "warm",
-          "expected_classification": "Warm",
-          "actual_classification": "Hot",
-          "expected_routing": "personalized_follow_up",
-          "actual_routing": "consultation_booking",
-          "score": 80,
-          "confidence": 0.8,
-          "reason": "Hot lead (80/100, confidence 0.80) with strong fit and readiness."
-        },
         {
           "case_id": "ambig_02",
           "category": "ambiguous_incomplete",
@@ -2864,13 +2842,13 @@
         }
       ],
       "latency_ms": {
-        "median": 4.388,
-        "p95": 5.391
+        "median": 6.156,
+        "p95": 7.715
       },
       "estimated_cost": {
         "total_prompt_tokens": 4714,
-        "total_completion_tokens": 1392,
-        "total_cost_usd": 0.001542,
+        "total_completion_tokens": 1382,
+        "total_cost_usd": 0.001536,
         "cost_per_lead_usd": 4.4e-05,
         "pricing_assumption": "gpt-4o-mini ($0.15/1M input, $0.60/1M output)"
       }

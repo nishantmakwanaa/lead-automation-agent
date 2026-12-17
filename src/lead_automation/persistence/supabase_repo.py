@@ -13,7 +13,13 @@ from lead_automation.persistence.repository import LeadRepository, PersistenceEr
 class SupabaseLeadRepository(LeadRepository):
     """Repository backed by Supabase REST API (PostgREST)."""
 
-    def __init__(self, supabase_url: str, service_role_key: str, timeout: float = 10.0) -> None:
+    def __init__(
+        self,
+        supabase_url: str,
+        service_role_key: str,
+        timeout: float = 10.0,
+        client: httpx.Client | None = None,
+    ) -> None:
         if not supabase_url or not service_role_key:
             raise PersistenceError("Supabase URL and service role key are required")
         self._base_url = supabase_url.rstrip("/") + "/rest/v1"
@@ -23,7 +29,7 @@ class SupabaseLeadRepository(LeadRepository):
             "Content-Type": "application/json",
             "Prefer": "return=representation",
         }
-        self._client = httpx.Client(timeout=timeout, headers=self._headers)
+        self._client = client or httpx.Client(timeout=timeout, headers=self._headers)
 
     def _request(self, method: str, path: str, **kwargs: Any) -> Any:
         try:
