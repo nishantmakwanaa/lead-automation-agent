@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "LeadExtraction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["need", "budget", "timeline", "decision_maker", "company", "location", "name", "email", "phone", "missing_critical_fields", "confidence", "evidence"],
+  "properties": {
+    "need": {"type": ["string", "null"], "maxLength": 1000},
+    "budget": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["amount_min", "amount_max", "currency", "evidence"],
+      "properties": {
+        "amount_min": {"type": ["number", "null"], "minimum": 0},
+        "amount_max": {"type": ["number", "null"], "minimum": 0},
+        "currency": {"type": ["string", "null"], "maxLength": 8},
+        "evidence": {"type": ["string", "null"], "maxLength": 500}
+      }
+    },
+    "timeline": {"type": ["string", "null"], "maxLength": 300},
+    "decision_maker": {"type": ["boolean", "null"]},
+    "company": {"type": ["string", "null"], "maxLength": 200},
+    "location": {"type": ["string", "null"], "maxLength": 200},
+    "name": {"type": ["string", "null"], "maxLength": 200},
+    "email": {"type": ["string", "null"], "format": "email"},
+    "phone": {"type": ["string", "null"], "maxLength": 40},
+    "missing_critical_fields": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "evidence": {"type": "array", "items": {"type": "string", "maxLength": 500}}
+  }
+}
